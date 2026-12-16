@@ -1,0 +1,47 @@
+Build a single-page personal portfolio website for my SNF Paideia Fellowship at Penn.
+
+## Files
+- All text AND image placements are in content/portfolio.md. Each "#" heading is a main section, each "##" heading is one artifact card, and each image appears under the section it belongs to. "###" headings are subheadings inside a section.
+- Use my text VERBATIM. Do not rewrite, summarize, or "improve" any of my sentences. You may only split text into sections and cards.
+- All photos are in images/. Use exactly the images referenced in portfolio.md, in the places they appear.
+- Use plain HTML, CSS, and a small amount of vanilla JS. No frameworks, no build step. Output: index.html, styles.css, script.js. Put the content directly into index.html (do not fetch the markdown at runtime) so it works by double-clicking index.html.
+
+## Design direction
+Combine two references:
+1. LAYOUT from brittanychiang.com: two-column layout on desktop. The LEFT column is sticky: my photo, name, a one-line subtitle, a short intro line, a vertical section nav that highlights the active section as you scroll (with an indicator line that grows on the active item), and links at the bottom. The RIGHT column scrolls with all the content. On mobile (<1024px), collapse to a single column with the header on top.
+2. AESTHETIC from rauno.me: extremely minimal and refined. Lots of whitespace, small and precise typography, muted grays, thin 1px hairline borders, no heavy shadows, no gradients, no emojis. Subtle, smooth hover states (slight opacity or color shift, 150-200ms). It should feel quiet, crafted, and calm.
+
+Specifics:
+- Light mode: off-white background (#fafafa-ish), near-black text (#111), secondary text gray (#6b6b6b), hairlines #e5e5e5. Add a dark mode via prefers-color-scheme.
+- Use one accent color sparingly (links, active nav): a muted deep blue like #2b4c7e.
+- Font: Inter (Google Fonts), body about 15-16px, line-height 1.65, max reading width about 640px. Section labels in small uppercase with letter-spacing, gray.
+- Images: rounded corners (6px), thin border, max height about 380px, object-fit cover. When a card has two images, show them side by side. Clicking an image opens a simple lightbox showing the full uncropped image.
+- Gentle fade-in of sections on scroll (respect prefers-reduced-motion).
+- External links open in a new tab with a small arrow (↗) after them.
+
+## Left sticky column
+- Photo: images/headshot.jpg as a small rounded image (about 72px circle, cropped to the face/upper body).
+- Name: May Zhang
+- Subtitle: SNF Paideia Fellow · University of Pennsylvania
+- Intro line: "Dialogue is a skill I can learn and practice."
+- Nav: Journey · At a Glance · Academic · Dialogue · Community · Reflection
+- Links at bottom: Meaningful Pursuits (https://meaningfulpursuitsproject.com/), Email (mailto:EMAIL_HERE), LinkedIn (LINKEDIN_HERE)
+
+## Right column, in this order
+1. MY PAIDEIA JOURNEY: the reflection paragraphs.
+2. AT A GLANCE: the summary list shown as 3 minimal cards in a grid ("Fellows Community & Dialogue", "SNF Paideia Designated Courses", "Funding Opportunities") with the bullet points inside in small text.
+3. ACADEMIC ENGAGEMENT: one card per "##" artifact. For Personal Narrative, show the image and my caption paragraph, then put the "Excerpt from my Personal Narrative" text inside a minimal "Read the excerpt" expandable (<details>) block.
+4. DIALOGIC LEADERSHIP: one card per artifact. For the "Link:" lines, render a small, understated link button.
+5. COMMUNITY & BEYOND PENN: one card per artifact. Show the part before the colon in each title (for example "Fellows Community" or "Beyond Penn") as the small gray category label, and the part after it as the card title.
+6. SUMMATIVE REFLECTION: the full essay in a clean long-form reading style, keeping my subheadings (The Struggle, The Post Internship Realization, What Dialogue Means to Me). Show the first two paragraphs, then the rest inside a "Continue reading" expand.
+7. WORKS CITED: small gray text at the very bottom, then a footer line: "© 2026 May Zhang".
+
+## Artifact card style
+Each card has its image(s), a small gray category label, a title, and then my caption text. Separate cards with hairline dividers, not boxes. On hover, the whole card gets a very subtle background tint.
+
+## Quality
+- Semantic HTML, descriptive alt text for every image, and a keyboard-accessible nav and lightbox.
+- Fully responsive; check widths of 375px, 768px, and 1440px.
+- Keep the code clean and commented so I can edit the text later.
+
+When you're done, tell me how to preview the site and list anything in portfolio.md you weren't sure how to place.

@@ -1,0 +1,738 @@
+/* ==========================================================================
+   May Zhang — SNF Paideia portfolio
+   Edit colors and type here. Content lives in index.html.
+   Light palette is the default. Dark follows the system setting.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg: #fafafa;
+  --text: #111111;
+  --muted: #6b6b6b;
+  --line: #e5e5e5;
+  --accent: #2b4c7e;
+  --tint: rgba(17, 17, 17, 0.035);
+  --backdrop: rgba(17, 17, 17, 0.72);
+  --reading: 640px;
+  --ease: 180ms ease;
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121212;
+    --text: #f3f3f3;
+    --muted: #a3a3a3;
+    --line: #2a2a2a;
+    /* Same blue, lifted so small links stay readable on a dark ground. */
+    --accent: #9db4d4;
+    --tint: rgba(255, 255, 255, 0.045);
+    --backdrop: rgba(0, 0, 0, 0.78);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: opacity var(--ease);
+}
+
+a:hover {
+  opacity: 0.72;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(43, 76, 126, 0.16);
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 8px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transform: translateY(-140%);
+  z-index: 10;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Layout — sticky left column, scrolling right column (stacks under 1024px)
+   -------------------------------------------------------------------------- */
+
+.layout {
+  width: min(1040px, calc(100% - 80px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 640px);
+  column-gap: 72px;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 72px 8px 36px 0;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Source photo is full-length, with the face low in the frame. */
+  object-position: center 100%;
+  border: 1px solid var(--line);
+}
+
+.sidebar h1 {
+  margin: 18px 0 0;
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.intro {
+  margin: 16px 0 0;
+  max-width: 32ch;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.nav {
+  margin-top: 40px;
+}
+
+.nav ul,
+.sidebar-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li + li {
+  margin-top: 10px;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nav a:hover,
+.nav a.is-active {
+  opacity: 1;
+  color: var(--text);
+}
+
+.nav a.is-active {
+  color: var(--accent);
+}
+
+.nav-line {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+  transition: width var(--ease), background-color var(--ease);
+}
+
+.nav a.is-active .nav-line,
+.nav a:hover .nav-line {
+  width: 48px;
+}
+
+.nav a.is-active .nav-line {
+  background: var(--accent);
+}
+
+.sidebar-links {
+  margin-top: auto;
+  padding-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  width: fit-content;
+}
+
+.arrow {
+  margin-left: 4px;
+  font-size: 0.82em;
+}
+
+main {
+  padding: 72px 0 80px;
+  min-width: 0;
+}
+
+.section + .section {
+  margin-top: 112px;
+}
+
+.section-label {
+  margin: 0 0 28px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lede {
+  margin: -12px 0 22px;
+  max-width: var(--reading);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.prose {
+  max-width: var(--reading);
+}
+
+.prose p,
+.card-body p,
+.essay p,
+.excerpt-body p {
+  margin: 0 0 1em;
+}
+
+.prose p:last-child,
+.card-body p:last-child,
+.essay p:last-child,
+.excerpt-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   At a Glance — three quiet cards
+   -------------------------------------------------------------------------- */
+
+.glance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.glance-card {
+  margin: 0;
+  padding: 18px 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: background-color var(--ease);
+}
+
+.glance-card:hover {
+  background: var(--tint);
+}
+
+.glance-card h3 {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.011em;
+  line-height: 1.4;
+}
+
+.glance-card ul {
+  margin: 0;
+  padding: 0 0 6px;
+  list-style: none;
+}
+
+.glance-card li {
+  position: relative;
+  margin: 0 0 8px;
+  padding-left: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.glance-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 4px;
+  height: 1px;
+  background: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Artifact cards — hairline dividers, no boxes
+   -------------------------------------------------------------------------- */
+
+.card {
+  margin: 0 -16px;
+  padding: 28px 16px 32px;
+  border-top: 1px solid var(--line);
+  border-radius: 8px;
+  transition: background-color var(--ease);
+}
+
+.card:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.card:hover,
+.card:focus-within {
+  background: var(--tint);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.figures-pair {
+  grid-template-columns: 1fr 1fr;
+}
+
+.figure {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: 6px;
+}
+
+.figure img {
+  width: 100%;
+  height: 320px;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  transition: opacity var(--ease);
+}
+
+.figures-pair .figure img {
+  height: 220px;
+}
+
+/* Documents and screenshots read better from the top of the frame. */
+.figure img.pos-top {
+  object-position: center top;
+}
+
+.figure:hover img {
+  opacity: 0.9;
+}
+
+.kicker {
+  margin: 16px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card h3 {
+  margin: 6px 0 12px;
+  max-width: 38ch;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+}
+
+.card-body {
+  max-width: var(--reading);
+  font-size: 15.5px;
+}
+
+/* Small text link, used for the "Link:" lines in the markdown. */
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color var(--ease), border-color var(--ease), opacity var(--ease);
+}
+
+.link-button:hover {
+  opacity: 1;
+  background: var(--tint);
+  border-color: var(--accent);
+}
+
+/* Amsterdam's link sits above its caption in the source text. */
+.card-body > .link-button:first-child {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Expandable excerpt and summative essay
+   -------------------------------------------------------------------------- */
+
+.expand {
+  margin-top: 16px;
+  max-width: var(--reading);
+}
+
+.expand summary {
+  width: fit-content;
+  color: var(--accent);
+  font-size: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.expand summary::-webkit-details-marker {
+  display: none;
+}
+
+.expand summary::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: currentColor;
+  transition: width var(--ease);
+}
+
+.expand summary:hover::before,
+.expand[open] summary::before {
+  width: 22px;
+}
+
+.expand summary:hover {
+  opacity: 0.72;
+}
+
+.expand-body,
+.excerpt-body {
+  margin-top: 18px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.excerpt-body h4,
+.essay h3 {
+  margin: 0 0 0.75em;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+  text-transform: none;
+  color: var(--text);
+}
+
+.essay h3 {
+  margin-top: 1.75em;
+}
+
+.essay h3:first-child {
+  margin-top: 0;
+}
+
+.essay {
+  max-width: var(--reading);
+}
+
+.citations {
+  margin-top: 2.5em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--line);
+}
+
+.essay .citations-label {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.citations p {
+  margin: 0;
+  max-width: var(--reading);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.citations em {
+  font-style: italic;
+}
+
+.site-footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   Lightbox
+   -------------------------------------------------------------------------- */
+
+.lightbox {
+  width: auto;
+  max-width: min(960px, 92vw);
+  max-height: 92vh;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.lightbox::backdrop {
+  background: var(--backdrop);
+}
+
+.lightbox-close {
+  display: block;
+  margin: 0 0 8px auto;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease);
+}
+
+.lightbox-close:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.lightbox img {
+  width: auto;
+  max-width: min(920px, 88vw);
+  max-height: calc(92vh - 88px);
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.lightbox figcaption {
+  margin: 8px 2px 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Gentle fade-in. Stays visible if JS never runs, and if motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 700ms ease, transform 700ms ease;
+  }
+
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile and tablet — single column, header on top
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .layout {
+    display: block;
+    width: min(680px, calc(100% - 40px));
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 32px 0 8px;
+  }
+
+  .nav {
+    margin-top: 28px;
+  }
+
+  .nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
+  .nav li + li {
+    margin-top: 0;
+  }
+
+  .sidebar-links {
+    margin-top: 22px;
+    padding-top: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
+  main {
+    padding: 36px 0 64px;
+  }
+
+  .section + .section {
+    margin-top: 80px;
+  }
+
+  .glance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1023px) {
+  .glance-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .glance-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 768px) {
+  .figure img {
+    height: 360px;
+  }
+
+  .figures-pair .figure img {
+    height: 250px;
+  }
+}
+
+@media (max-width: 420px) {
+  .layout {
+    width: calc(100% - 32px);
+  }
+
+  .sidebar h1 {
+    font-size: 1.5rem;
+  }
+
+  .figures-pair .figure img {
+    height: 140px;
+  }
+
+  .figure img {
+    height: 220px;
+  }
+}
